@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://backofpack.co.uk/sitemap.xml
