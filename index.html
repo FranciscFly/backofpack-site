@@ -57,6 +57,11 @@ tr.pick td{background:#e8f0fb}
 .hero .tag{font-weight:700;font-size:clamp(20px,4vw,28px);color:var(--ink2);margin:.25em 0 .6em}
 footer{margin-top:56px;border-top:1px solid var(--rule);padding:22px 0 40px;font-size:14px;color:var(--muted)}
 footer p{margin:.4em 0}
+.update{background:#fff6dc;border:1px solid #e3c770;border-radius:12px;padding:12px 16px;margin:18px 0;font-size:15px}
+.soon{background:var(--card);border:2px dashed var(--rule);border-radius:14px;padding:16px 20px;margin:22px 0}
+tr.total td{font-weight:800;border-top:2px solid var(--ink)}
+td a{color:inherit}
+[hidden]{display:none!important}
 @media (max-width:560px){body{font-size:16px} .mark{font-size:19px} header.top nav{font-size:12px} header.top nav a{margin-left:10px}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Back of Pack", "url": "https://backofpack.co.uk/"}</script>
 </head><body>
@@ -69,7 +74,12 @@ footer p{margin:.4em 0}
 <p><a href="https://www.youtube.com/@backofpack">Watch on YouTube →</a></p></section>
 
 <h2 id="receipts">Receipts</h2>
-<ul class="cards"><li><a href="/receipts/tesco-pork-sausages-price-per-kg-of-pork/"><span class="kicker">Receipt #01 · 11 Nov 2026</span><div class="t">14 Tesco pork sausages ranked by what you pay for the actual pork</div><div class="note">Cheapest pork £4.20/kg, dearest £13.36/kg — and both are 42% pork sausages.</div></a></li></ul>
+<ul class="cards"><li data-from="1799344800000" hidden><a href="/receipts/same-basket-aldi-tesco-sainsburys-asda-morrisons/"><span class="kicker">Receipt #06 · 7 Jan 2027</span><div class="t">Same six brands, five supermarkets: 52p between Aldi and Tesco</div><div class="note">Same six brands, same sizes: Aldi £15.91, Tesco £16.43. Three percent, not twenty-one.</div></a></li>
+<li data-from="1797530400000" hidden><a href="/receipts/beers-that-got-weaker-tesco-abv-duty/"><span class="kicker">Receipt #05 · 17 Dec 2026</span><div class="t">8 beers that got weaker, and the tax they saved</div><div class="note">Six of eight now sit at exactly 3.4% — the line where beer duty more than halves.</div></a></li>
+<li data-from="1796925600000" hidden><a href="/receipts/tesco-baked-beans-price-per-kg-of-beans/"><span class="kicker">Receipt #04 · 10 Dec 2026</span><div class="t">10 Tesco baked beans ranked by what you pay for the beans</div><div class="note">A pound&#x27;s worth of beans runs from 48 g to 684 g. Heinz costs 3.7× Tesco&#x27;s tin for about 6 g more beans.</div></a></li>
+<li><a href="/receipts/tesco-mince-pies-price-per-kg-of-filling/"><span class="kicker">Receipt #03 · 26 Nov 2026</span><div class="t">14 Tesco mince pies ranked by what you pay for the filling</div><div class="note">Tesco&#x27;s £1.25 six-pack has the cheapest filling, £7.87 a kilo. The frangipane boxes: £50.</div></a></li>
+<li><a href="/receipts/christmas-chocolate-tubs-price-per-kg-2026/"><span class="kicker">Receipt #02 · 19 Nov 2026</span><div class="t">Christmas tubs 2026: same £7, less chocolate</div><div class="note">Same £7 tag, £12.73 to £14.74 a kilo — and Celebrations has lost 23% of its tub since 2021.</div></a></li>
+<li><a href="/receipts/tesco-pork-sausages-price-per-kg-of-pork/"><span class="kicker">Receipt #01 · 11 Nov 2026</span><div class="t">14 Tesco pork sausages ranked by what you pay for the actual pork</div><div class="note">Cheapest pork £4.20/kg, dearest £13.36/kg — and both are 42% pork sausages.</div></a></li></ul>
 
 <h2 id="method">Method, every time</h2>
 <ul>
@@ -87,6 +97,9 @@ footer p{margin:.4em 0}
 <p>Spot an error? Comment under the video and we'll pin a correction and fix this page.</p>
 </div></footer>
 <script>
+var now=Date.now();
+document.querySelectorAll('[data-from]').forEach(function(e){if(now>=+e.dataset.from)e.hidden=false;});
+document.querySelectorAll('[data-until]').forEach(function(e){if(now>=+e.dataset.until)e.hidden=true;});
 document.querySelectorAll('.video[data-id]').forEach(function(v){
   v.querySelector('button').addEventListener('click',function(){
     var f=document.createElement('iframe');

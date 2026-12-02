@@ -57,6 +57,11 @@ tr.pick td{background:#e8f0fb}
 .hero .tag{font-weight:700;font-size:clamp(20px,4vw,28px);color:var(--ink2);margin:.25em 0 .6em}
 footer{margin-top:56px;border-top:1px solid var(--rule);padding:22px 0 40px;font-size:14px;color:var(--muted)}
 footer p{margin:.4em 0}
+.update{background:#fff6dc;border:1px solid #e3c770;border-radius:12px;padding:12px 16px;margin:18px 0;font-size:15px}
+.soon{background:var(--card);border:2px dashed var(--rule);border-radius:14px;padding:16px 20px;margin:22px 0}
+tr.total td{font-weight:800;border-top:2px solid var(--ink)}
+td a{color:inherit}
+[hidden]{display:none!important}
 @media (max-width:560px){body{font-size:16px} .mark{font-size:19px} header.top nav{font-size:12px} header.top nav a{margin-left:10px}}
 </style>
 </head><body>
@@ -70,6 +75,9 @@ footer p{margin:.4em 0}
 <p>Spot an error? Comment under the video and we'll pin a correction and fix this page.</p>
 </div></footer>
 <script>
+var now=Date.now();
+document.querySelectorAll('[data-from]').forEach(function(e){if(now>=+e.dataset.from)e.hidden=false;});
+document.querySelectorAll('[data-until]').forEach(function(e){if(now>=+e.dataset.until)e.hidden=true;});
 document.querySelectorAll('.video[data-id]').forEach(function(v){
   v.querySelector('button').addEventListener('click',function(){
     var f=document.createElement('iframe');
